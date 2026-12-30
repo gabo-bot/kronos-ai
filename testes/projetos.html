@@ -1,0 +1,31 @@
+<!doctype html><html lang=pt-BR><meta charset=utf-8><title>Projetos - Painel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px "Segoe UI",sans-serif;background:#f0f2f5;color:#1c2b33}
+header{background:#fff;border-bottom:1px solid #ccd;padding:14px 24px;font-size:20px;font-weight:600}
+main{padding:20px 24px}button{font:600 14px "Segoe UI";padding:9px 18px;border:1px solid #bcc3cc;border-radius:6px;background:#fff;color:#1c2b33}
+.azul{background:#0a78be;color:#fff;border-color:#0a78be}.verde{background:#2b7a37;color:#fff;border-color:#2b7a37}
+table{width:100%;background:#fff;border-collapse:collapse;margin-top:16px}td,th{text-align:left;padding:12px;border-bottom:1px solid #e4e6eb}
+#fundo{position:fixed;inset:0;background:#0006;display:flex;align-items:center;justify-content:center}
+#caixa{background:#fff;border-radius:10px;width:520px;padding:20px}#tipos{height:190px;overflow:auto;border:1px solid #ddd;margin:14px 0}
+.tipo{padding:16px;border-bottom:1px solid #eee}.tipo.sel{background:#e7f3ff;font-weight:600}
+.roda{width:44px;height:44px;border:5px solid #cde;border-top-color:#0a78be;border-radius:50%;animation:g 1s linear infinite;margin:140px auto}@keyframes g{to{transform:rotate(1turn)}}
+label{display:block;margin:18px 0 6px;font-weight:600}input{font:15px "Segoe UI";padding:10px;width:420px;border:1px solid #bbc;border-radius:6px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ccd;padding:12px 24px;display:flex;gap:12px;align-items:center}footer span{flex:1}
+</style><header id=topo>Projetos</header><main id=m></main>
+<script>
+const $=s=>document.querySelector(s),dorme=t=>new Promise(r=>setTimeout(r,t));let lista=[],atual,relogio;
+const manda=(c,d)=>fetch(c,{method:'POST',body:JSON.stringify(d)});
+function carregar(){$('#m').innerHTML='<div class=roda></div>'}
+function mostrarLista(){document.title='Projetos - Painel';$('#topo').textContent='Projetos';
+ $('#m').innerHTML='<button class=verde id=criar>Criar</button> <button>Duplicar</button> <button>Filtrar</button><table><tr><th>Nome<th>Tipo<th>Valor diário<th>Situação</tr>'+lista.map(p=>`<tr><td>${p.nome}<td>${p.tipo}<td>${p.valor}<td>Em rascunho</tr>`).join('')+'</table>';
+ $('#criar').onclick=async()=>{await dorme(900);escolher()}}
+function escolher(){const f=document.createElement('div');f.id='fundo';f.innerHTML='<div id=caixa role=dialog aria-label="Escolha o tipo"><b>Escolha o tipo do projeto</b><div id=tipos>'+['Reconhecimento','Tráfego','Engajamento','Leads','Promoção do app','Vendas'].map(t=>`<div class=tipo role=option aria-selected=false tabindex=0>${t}</div>`).join('')+'</div><button id=canc>Cancelar</button> <button class=azul id=cont disabled>Continuar</button></div>';
+ document.body.append(f);let t;f.querySelectorAll('.tipo').forEach(e=>e.onclick=()=>{f.querySelectorAll('.tipo').forEach(x=>{x.classList.remove('sel');x.ariaSelected=false});e.classList.add('sel');e.ariaSelected=true;t=e.textContent;$('#cont').disabled=false});
+ $('#canc').onclick=()=>f.remove();$('#cont').onclick=async()=>{f.remove();carregar();await dorme(2200);editar(t)}}
+function editar(t){atual={nome:'Novo projeto de '+t,tipo:t,valor:'22,00'};lista.unshift(atual);document.title='Editar projeto - Painel';$('#topo').textContent='Editar projeto';
+ $('#m').innerHTML=`<b>Tipo: ${t}</b><label for=n>Nome do projeto</label><input id=n value="${atual.nome}"><label for=v>Valor diário</label><input id=v value="22,00"><footer><span id=s>Todas as edições salvas</span><button id=fechar>Fechar</button><button class=verde id=pub>Publicar</button></footer>`;
+ const muda=()=>{$('#s').textContent='Salvando...';clearTimeout(relogio);relogio=setTimeout(()=>{atual.nome=$('#n').value;atual.valor=$('#v').value;$('#s').textContent='Todas as edições salvas';manda('/salvo',lista)},700)};
+ $('#n').oninput=$('#v').oninput=muda;manda('/salvo',lista);$('#pub').onclick=()=>manda('/publicado',atual);
+ $('#fechar').onclick=async()=>{await dorme(300);carregar();await dorme(1300);mostrarLista()}}
+carregar();setTimeout(mostrarLista,1200);
+</script></html>

@@ -1,0 +1,6 @@
+# Iguais em todos os sistemas. Instale pelo arquivo do seu: requirements-windows.txt ou requirements-macos.txt.
+claude-agent-sdk==0.2.193
+pillow==13.0.0
+pywebview==6.2.1
+pypdf==7.3.1
+openpyxl==3.1.5

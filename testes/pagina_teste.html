@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Teste do agente</title>
+<style>
+  body { font: 20px "Segoe UI", sans-serif; margin: 40px; background: #fff; }
+  label { display: block; margin: 24px 0 8px; }
+  input { font: inherit; width: 600px; padding: 10px; border: 14px solid #0000ff; }
+  #lista { height: 220px; width: 628px; overflow-y: scroll; border: 1px solid #999; margin-top: 24px; }
+  #lista div { height: 900px; padding: 12px; }
+  button { font: inherit; padding: 20px 60px; border: 0; background: #00ff00; }
+  #ok { font-size: 28px; }
+</style>
+<h1>Formulário fictício (teste local, nada é publicado)</h1>
+<label for="nome">Nome</label>
+<input id="nome" autocomplete="off">
+<div id="lista"><div>Role esta área até o fim para encontrar o botão.</div>
+  <button id="salvar">Salvar rascunho</button></div>
+<p id="ok"></p>
+<script>
+  document.getElementById("salvar").onclick = async () => {
+    const r = await fetch("/salvar", { method: "POST", body: document.getElementById("nome").value });
+    if (r.ok) document.getElementById("ok").textContent = "Rascunho salvo. Código: " + await r.text();
+  };
+</script>
+</html>

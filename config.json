@@ -1,0 +1,33 @@
+{
+  "cerebro": "claude",
+  "modelo": "claude-opus-5-5",
+  "esforco": "medium",
+  "permitir_api_paga": false,
+
+  "executor": "auto",
+  "largura_max_captura": 1120,
+  "pausa_apos_acao": 0.5,
+  "max_elementos": 160,
+  "salvar_capturas": true,
+
+  "titulos_bloqueados": [
+    "gerenciador de anúncios", "ads manager", "business suite", "checkout", "finalizar compra",
+    "pagamento", "payment", "internet banking"
+  ],
+  "autorizacoes_previas": [
+    "Abrir, fechar e alternar entre aplicativos, abas e pastas autorizados.",
+    "Preencher formulários com os dados da tarefa e salvar rascunhos.",
+    "Carregar em formulários os arquivos das pastas autorizadas que a tarefa indicar.",
+    "Criar pastas e copiar, mover ou renomear arquivos nas pastas autorizadas, quando a tarefa pedir."
+  ],
+  "palavras_sensiveis": [
+    "publicar", "publish", "ativar campanha", "excluir", "apagar", "delete", "esvaziar",
+    "enviar", "send", "comprar", "buy", "pagar", "pay", "confirmar pedido", "transferir",
+    "assinar", "subscribe", "desinstalar", "uninstall", "formatar", "executar como administrador"
+  ],
+  "palavras_criticas": [
+    "publicar", "publish", "ativar campanha", "excluir", "apagar", "delete", "esvaziar",
+    "comprar", "buy", "pagar", "pay", "confirmar pedido", "transferir", "assinar", "subscribe",
+    "desinstalar", "uninstall", "formatar", "executar como administrador"
+  ]
+}

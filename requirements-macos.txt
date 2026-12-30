@@ -1,0 +1,3 @@
+-r requirements.txt
+# O controle do Mac (Accessibility, Quartz, Vision) vai precisar de pacotes pyobjc-framework-*. Serão escolhidos e
+# fixados aqui quando puderem ser testados em um Mac; o pywebview já instala os da janela.

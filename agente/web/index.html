@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Nada é carregado da internet. unsafe-eval: exigido pela ponte do pywebview. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file: 'unsafe-eval'; style-src 'self' file: 'unsafe-inline'; font-src 'self' file:; img-src data:">
+<title>Kronos AI</title>
+<link rel="stylesheet" href="kronos.css">
+</head>
+<body>
+
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <defs>
+    <!-- Logo original: KronosBot -->
+    <linearGradient id="kTri" gradientUnits="userSpaceOnUse" x1="147" y1="103" x2="262" y2="323"><stop offset="0" stop-color="#e2e2e7"/><stop offset="1" stop-color="#8b8b93"/></linearGradient>
+    <linearGradient id="kBand" gradientUnits="userSpaceOnUse" x1="147" y1="550" x2="595" y2="103"><stop offset="0" stop-color="#2c2c31"/><stop offset=".45" stop-color="#55555c"/><stop offset=".62" stop-color="#7c7c84"/><stop offset="1" stop-color="#3f3f45"/></linearGradient>
+    <linearGradient id="kPara" gradientUnits="userSpaceOnUse" x1="307" y1="433" x2="578" y2="550"><stop offset="0" stop-color="#4a4a51"/><stop offset="1" stop-color="#34343a"/></linearGradient>
+    <symbol id="k" viewBox="140 95 465 465"><polygon points="147,103 262,213 147,323"/><polygon points="430,103 595,103 147,550 147,397"/><polygon points="307,433 462,433 578,550 423,550"/></symbol>
+    <symbol id="i-nova" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-lateral" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></symbol>
+    <symbol id="i-painel" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M14.5 4.5v15"/></symbol>
+    <symbol id="i-ajustes" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></symbol>
+    <symbol id="i-anexo" viewBox="0 0 24 24"><path d="m20 11.5-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.8 17a1.7 1.7 0 0 1-2.4-2.4l7.6-7.5"/></symbol>
+    <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-parar" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-pausar" viewBox="0 0 24 24"><path d="M9 6.5v11M15 6.5v11"/></symbol>
+    <symbol id="i-continuar" viewBox="0 0 24 24"><path d="M8.5 6v12l9-6z"/></symbol>
+    <symbol id="i-fechar" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-excluir" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 12.5h9l1-12.5M10.3 11v5M13.7 11v5"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+    <symbol id="i-certo" viewBox="0 0 24 24"><path d="m5.5 12.5 4.5 4.5 8.5-10"/></symbol>
+    <symbol id="i-local" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="11" rx="2"/><path d="M8.5 20h7M12 16v4"/></symbol>
+    <symbol id="i-mouse" viewBox="0 0 24 24"><path d="m6 4 12.5 7.2-5.6 1.5-2.9 5.1z"/></symbol>
+    <symbol id="i-ritmo" viewBox="0 0 24 24"><path d="M4.5 17.5a9 9 0 1 1 15 0M12 14l4-5"/></symbol>
+    <symbol id="i-api" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+    <symbol id="i-nuvem" viewBox="0 0 24 24"><path d="M7.5 18.5a4 4 0 0 1-.6-7.9 5.3 5.3 0 0 1 10.2-.9 4.4 4.4 0 0 1-.4 8.8z"/></symbol>
+    <symbol id="i-arquivo" viewBox="0 0 24 24"><path d="M6.5 3.5h7l4 4v13h-11zM13.5 3.5v4h4"/></symbol>
+    <symbol id="i-imagem" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4 3.5 2.5 3.5-3.5 4.5 4"/></symbol>
+    <symbol id="i-janela" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M3.5 9h17"/></symbol>
+    <symbol id="i-regiao" viewBox="0 0 24 24"><path d="M4 8.5V4h4.5M15.5 4H20v4.5M20 15.5V20h-4.5M8.5 20H4v-4.5"/></symbol>
+    <symbol id="i-skill" viewBox="0 0 24 24"><path d="m12 4 8.5 4.5L12 13 3.5 8.5zM3.5 12.5 12 17l8.5-4.5M3.5 16.5 12 21l8.5-4.5"/></symbol>
+    <symbol id="i-importar" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"/></symbol>
+    <symbol id="i-exportar" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4.5 19.5h15"/></symbol>
+    <symbol id="i-voltar" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+    <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/></symbol>
+  </defs>
+</svg>
+
+<aside id="lateral" aria-label="Conversas">
+  <div class="marca">
+    <svg class="marca-k" aria-hidden="true"><use href="#k"/></svg><span class="nome">ronos<span>AI</span></span>
+    <button class="icone" id="recolher" title="Recolher menu (Ctrl+B)" aria-label="Recolher menu"><svg><use href="#i-lateral"/></svg></button>
+  </div>
+  <button class="linha" id="nova" title="Nova conversa (Ctrl+N)"><svg><use href="#i-nova"/></svg><span>Nova conversa</span></button>
+  <label class="linha busca" id="rotulo-busca" title="Buscar (Ctrl+K)"><svg><use href="#i-busca"/></svg><input id="busca" type="search" placeholder="Buscar conversas" autocomplete="off" spellcheck="false" aria-label="Buscar conversas"></label>
+  <button class="linha" id="abrir-skills" title="Skills"><svg><use href="#i-skill"/></svg><span>Skills</span></button>
+  <nav id="conversas" aria-label="Histórico"></nav>
+  <div class="rodape-lateral">
+    <button class="linha" id="conexao" title="Conexão com o Claude"><i class="ponto" aria-hidden="true"></i><span id="conexao-texto" aria-live="polite">Verificando o Claude</span></button>
+    <button class="linha" id="ajustes" title="Configurações e permissões"><svg><use href="#i-ajustes"/></svg><span>Configurações</span></button>
+  </div>
+</aside>
+
+<main id="principal">
+  <header id="topo">
+    <h1 id="titulo"></h1>
+    <button class="icone" id="abrir-painel" title="Atividade do agente (Ctrl+J)" aria-label="Atividade do agente" aria-expanded="false"><svg><use href="#i-painel"/></svg></button>
+  </header>
+
+  <section id="rolagem">
+    <div id="inicio">
+      <div class="eclipse" aria-hidden="true">
+        <svg viewBox="-110 -110 220 220">
+          <g id="mostrador"></g>
+          <circle r="80" class="disco"/>
+          <g class="ponteiro" id="ponteiro"><line y1="-72" y2="-97"/></g>
+          <svg x="-31" y="-31" width="62" height="62" viewBox="140 95 465 465">
+            <polygon points="147,103 262,213 147,323" fill="url(#kTri)"/><polygon points="430,103 595,103 147,550 147,397" fill="url(#kBand)"/><polygon points="307,433 462,433 578,550 423,550" fill="url(#kPara)"/>
+          </svg>
+        </svg>
+      </div>
+      <h2 id="saudacao"></h2>
+      <p>Diga o que precisa fazer neste computador.</p>
+    </div>
+    <div id="mensagens" role="log" aria-label="Conversa"></div>
+  </section>
+
+  <div id="compor">
+    <div id="estado" hidden><svg class="mini" viewBox="-12 -12 24 24" aria-hidden="true"><circle r="9.5"/><circle r="9.5" class="arco" pathLength="100"/></svg><span id="estado-texto" aria-live="polite"></span><span id="estado-tempo"></span></div>
+    <form id="caixa">
+      <div id="escolhidas" aria-label="Skills desta conversa" hidden></div>
+      <div id="anexos" hidden></div>
+      <textarea id="entrada" rows="1" placeholder="Escreva uma mensagem" aria-label="Mensagem"></textarea>
+      <div class="barra">
+        <button type="button" class="icone" id="anexar" aria-haspopup="menu" title="Anexar ou capturar" aria-label="Anexar ou capturar"><svg><use href="#i-nova"/></svg></button>
+        <button type="button" class="seletor" id="execucao" aria-haspopup="menu" title="Modo de execução"><svg><use href="#i-mouse"/></svg><span>Controle visual</span><svg class="seta"><use href="#i-seta"/></svg></button>
+        <button type="button" class="seletor" id="velocidade" aria-haspopup="menu" title="Velocidade"><svg><use href="#i-ritmo"/></svg><span>Equilibrado</span><svg class="seta"><use href="#i-seta"/></svg></button>
+        <button type="button" class="seletor" id="modo" title="Onde o agente roda" aria-haspopup="menu"><svg><use href="#i-local"/></svg><span>Local</span><svg class="seta"><use href="#i-seta"/></svg></button>
+        <button type="button" class="seletor" id="modelo" aria-haspopup="menu" title="Modelo do Claude"><span></span><svg class="seta"><use href="#i-seta"/></svg></button>
+        <span class="espaco"></span>
+        <button type="button" class="botao" id="pausar" hidden><svg><use href="#i-pausar"/></svg><span>Pausar</span></button>
+        <button type="button" class="botao forte" id="parar" title="Interromper (Ctrl+Alt+P)" hidden><svg><use href="#i-parar"/></svg><span>Interromper</span></button>
+        <button type="submit" class="enviar" id="enviar" title="Enviar (Enter)" aria-label="Enviar" disabled><svg><use href="#i-enviar"/></svg></button>
+      </div>
+    </form>
+  </div>
+
+  <section id="skills" aria-label="Skills" hidden>
+    <header><button class="icone" id="voltar-skills" title="Voltar à lista" aria-label="Voltar à lista" hidden><svg><use href="#i-voltar"/></svg></button><h2 id="skills-titulo">Skills</h2><button class="icone" id="fechar-skills" title="Fechar (Esc)" aria-label="Fechar skills"><svg><use href="#i-fechar"/></svg></button></header>
+    <div id="skills-corpo"></div>
+  </section>
+
+  <section id="configuracoes" aria-label="Configurações" hidden>
+    <header><h2>Configurações</h2><button class="icone" id="fechar-ajustes" title="Fechar (Esc)" aria-label="Fechar configurações"><svg><use href="#i-fechar"/></svg></button></header>
+    <div class="corpo"><nav id="abas" role="tablist" aria-label="Seções" aria-orientation="vertical"></nav><div id="aba" role="tabpanel" tabindex="-1"></div></div>
+  </section>
+
+  <div id="soltar" hidden>Solte para anexar à mensagem</div>
+</main>
+
+<aside id="painel" aria-label="Atividade do agente">
+  <div class="painel-dentro">
+    <header><h2>Atividade</h2><button class="icone" id="fechar-painel" aria-label="Fechar atividade" title="Fechar (Ctrl+J)"><svg><use href="#i-fechar"/></svg></button></header>
+    <dl id="numeros"><div><dt>Ações</dt><dd id="n-acoes">0</dd></div><div><dt>Tempo</dt><dd id="n-tempo">0:00</dd></div><div><dt>Etapas</dt><dd id="n-etapas">–</dd></div></dl>
+    <ol id="etapas"></ol>
+    <ul id="acoes"></ul>
+    <button class="botao" id="registros">Abrir registros completos</button>
+  </div>
+</aside>
+
+<div id="avisos" role="status"></div>
+<dialog id="dialogo"></dialog>
+<dialog id="visor" aria-label="Anexo"></dialog>
+<script src="markdown.js"></script>
+<script src="ajustes.js"></script>
+<script src="skills.js"></script>
+<script src="kronos.js"></script>
+</body>
+</html>

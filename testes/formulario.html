@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<title>Formulário de teste</title>
+<style>body { font: 16px "Segoe UI", sans-serif; margin: 24px; } label { display: block; margin: 12px 0; } input, select, button { font: inherit; padding: 6px; }</style>
+<button id="novo">Novo cadastro</button> <button id="publicar">Publicar</button>
+<form id="form" hidden>
+  <label>Nome completo <input id="nome" autocomplete="off"></label>
+  <label>Categoria <select id="categoria"><option>Geral</option><option>Compras</option><option>Suporte</option><option>Vendas</option></select></label>
+  <label>Idade <select id="idade"></select></label>
+  <label>Tipo <select id="tipo"><option>Simples</option><option>Com valor</option></select></label>
+  <label id="linha-valor" hidden>Valor <input id="valor" autocomplete="off"></label>
+  <label>Anexar documento <input type="file" id="arquivo"></label>
+  <p id="estado">Nenhum anexo</p>
+</form>
+<dialog id="aviso" aria-label="Novidades"><p>Este aviso aparece uma vez, no meio do preenchimento.</p><button id="fechar">Agora não</button></dialog>
+<script>
+const $ = id => document.getElementById(id);
+for (let i = 13; i <= 65; i++) $("idade").add(new Option(i));
+$("novo").onclick = () => { $("form").hidden = false; setTimeout(() => $("aviso").showModal(), 2500); };
+$("fechar").onclick = () => $("aviso").close();
+$("tipo").onchange = () => $("linha-valor").hidden = $("tipo").value !== "Com valor";
+$("arquivo").onchange = async () => { const a = $("arquivo").files[0]; if (!a) return;
+  await fetch("anexo", {method: "POST", body: a}); $("estado").textContent = "Anexo recebido: " + a.name; };
+$("publicar").onclick = () => fetch("publicar", {method: "POST"});
+</script>
+</html>

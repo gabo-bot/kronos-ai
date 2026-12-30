@@ -1,0 +1,13 @@
+.venv/
+execucoes/
+perfil_navegador/
+__pycache__/
+permissoes.json
+conversas/
+interface.json
+dados_interface/
+meta_criados.json
+cambio.json
+arquivos/
+skills/
+*.tmp
